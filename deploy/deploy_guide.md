@@ -4,7 +4,7 @@ Este guia descreve os passos cronológicos e exatos para implantar o sistema **D
 
 ## 📋 Pré-requisitos & Mapeamento de Portas
 
-* **IP Interno do Container**: `10.10.10.15`
+* **IP Interno do Container**: `<IP_DO_CONTAINER>`
 * **Porta do Sistema Legado (Licitações)**: `5000` (rotas legadas `/tv` e `/slides`)
 * **Porta do Backend Divativa (Gunicorn)**: `5001`
 * **Porta de Entrada (Nginx Maestro)**: `80` (direciona para o Front do Divativa, API do Divativa na 5001 e Licitações na 5000)
@@ -170,7 +170,7 @@ Ou crie o arquivo `/etc/nginx/sites-available/divativa` com o conteúdo:
 ```nginx
 server {
     listen 80;
-    server_name 10.10.10.15;
+    server_name <IP_DO_CONTAINER>;
 
     access_log /var/log/nginx/divativa_access.log;
     error_log /var/log/nginx/divativa_error.log;
