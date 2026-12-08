@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 4.5%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+
+    --secondary: 240 3.7% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 3.7% 12%;
+    --muted-foreground: 240 5% 65%;
+
+    --accent: 217.2 91.2% 59.8%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 3.7% 16%;
+    --input: 240 3.7% 16%;
+    --ring: 217.2 91.2% 59.8%;
+
+    --radius: 0.5rem;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(147, 51, 234, 0.03) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  input, select, textarea {
+    @apply bg-popover/40 border border-border/80 rounded-md px-3 py-2 text-foreground transition-all duration-200 outline-none w-full placeholder:text-muted-foreground/60 backdrop-blur-sm;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    @apply border-accent/80;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  }
+
+  /* Custom Scrollbar styled for dark mode */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full hover:bg-muted-foreground/30 transition-colors;
+  }
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  @apply bg-card/65 backdrop-blur-md border border-border/70 shadow-large;
+}
+
+.glass-header {
+  @apply bg-card/75 backdrop-blur-md border-b border-border/70 sticky top-0 z-30;
+}
+
+/* Glow Border effects */
+.glow-border {
+  position: relative;
+}
+.glow-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to bottom right, rgba(59, 130, 246, 0.15), transparent 70%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Custom Table Style */
+.premium-table {
+  @apply w-full border-collapse text-left;
+}
+.premium-table th {
+  @apply bg-secondary/45 text-muted-foreground font-semibold px-4 py-3 text-xs uppercase tracking-wider border-b border-border/75 select-none;
+}
+.premium-table td {
+  @apply px-4 py-3.5 border-b border-border/40 text-sm align-middle;
+}
+.premium-table tbody tr {
+  @apply hover:bg-secondary/25 transition-colors duration-150;
+}
+
+/* Hide arrow from input number */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Animação e Classe para CDAs em Risco de Prescrição */
+@keyframes pulse-red-border {
+  0%, 100% {
+    border-color: rgba(239, 68, 68, 0.4);
+    box-shadow: 0 0 0 0px rgba(239, 68, 68, 0);
+  }
+  50% {
+    border-color: rgba(239, 68, 68, 1);
+    box-shadow: 0 0 8px 1px rgba(239, 68, 68, 0.3);
+  }
+}
+
+.animate-pulse-red {
+  animation: pulse-red-border 2s infinite ease-in-out;
+  border-width: 1px !important;
+}

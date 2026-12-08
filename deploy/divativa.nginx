@@ -1,0 +1,55 @@
+server {
+    listen 80;
+    server_name 10.10.10.15;
+
+    # Logs de acesso e erro
+    access_log /var/log/nginx/divativa_access.log;
+    error_log /var/log/nginx/divativa_error.log;
+
+    # Regra C: Rotas do sistema legado de Licitações (porta 5000)
+    # Direciona /tv e /slides para o sistema legado
+    location /tv {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /slides {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Regra B: Rota da API do Divativa (Gunicorn na porta 5001)
+    location /api/ {
+        proxy_pass http://127.0.0.1:5001/api/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        
+        # Ajustes de timeout para processos longos
+        proxy_connect_timeout 120s;
+        proxy_read_timeout 120s;
+        proxy_send_timeout 120s;
+    }
+
+    # Regra A: Frontend Estático do Divativa (Vite / React)
+    # Servido diretamente pelo Nginx com suporte a roteamento do React Router (try_files)
+    location / {
+        root /opt/divativa/frontend/dist;
+        index index.html;
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Configuração de Cache para arquivos estáticos do frontend (assets)
+    location ~* \.(?:css|js|jpg|jpeg|gif|png|ico|svg|woff2?|ttf|eot)$ {
+        root /opt/divativa/frontend/dist;
+        expires 30d;
+        add_header Cache-Control "public, no-transform";
+    }
+}

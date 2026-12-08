@@ -1,0 +1,20 @@
+# Banco de dados e instância local
+backend/instance/
+*.db
+*.sqlite3
+
+# Credenciais
+.env
+.env.*
+!.env.example
+
+# Dependências e build
+backend/venv/
+venv/
+.venv/
+__pycache__/
+*.pyc
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/

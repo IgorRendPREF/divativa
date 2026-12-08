@@ -1,0 +1,32 @@
+[Unit]
+Description=Divativa Backend - Sistema de Dívida Ativa (Gunicorn)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/divativa/backend
+EnvironmentFile=/opt/divativa/backend/.env
+
+# Ativa o virtualenv e inicia o Gunicorn
+ExecStart=/opt/divativa/backend/venv/bin/gunicorn \
+    --workers 4 \
+    --bind 127.0.0.1:5001 \
+    --timeout 120 \
+    --access-logfile /var/log/divativa/access.log \
+    --error-logfile /var/log/divativa/error.log \
+    "app:create_app()"
+
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+Restart=on-failure
+RestartSec=5s
+
+# Segurança
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
